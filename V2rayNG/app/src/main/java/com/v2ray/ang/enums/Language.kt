@@ -12,8 +12,10 @@ enum class Language(val code: String, val languageTag: String) {
     RUSSIAN("ru", "ru"),
     PERSIAN("fa", "fa"),
     ARABIC("ar", "ar"),
+    AZERBAIJANI("az", "az"),
     BANGLA("bn", "bn"),
-    BAKHTIARI("bqi-rIR", "bqi-IR");
+    BAKHTIARI("bqi-rIR", "bqi-IR"),
+    PORTUGUESE_BR("pt-rBR", "pt-BR");
 
     val locale: Locale?
         get() = languageTag.takeIf { it.isNotEmpty() }?.let(Locale::forLanguageTag)
@@ -48,8 +50,10 @@ enum class Language(val code: String, val languageTag: String) {
                 "ru" -> RUSSIAN
                 "fa" -> PERSIAN
                 "ar" -> ARABIC
+                "az" -> AZERBAIJANI
                 "bn" -> BANGLA
                 "bqi" -> BAKHTIARI
+                "pt" -> PORTUGUESE_BR
                 else -> AUTO
             }
         }
